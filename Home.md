@@ -5,7 +5,7 @@ Na imagem temos o fluxo de um pacote de dados criado e enviado pelo React e a re
 
 <br/>
 
-### Objetivo do guia.
+## Objetivo do guia.
 O objetivo desse guia é explicar a comunicação entre o React e Django seguindo o fluxo de uma informação percorrendo o caminho saindo o React passando pelo Django e retornando ao React.<br/>
 O ponto de partida será do REACT com uma requisição simples.
 <br/><br/>
