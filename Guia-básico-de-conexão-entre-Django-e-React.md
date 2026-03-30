@@ -1,4 +1,3 @@
-# Guia básico de conexão entre Django e React
 Na imagem temos o fluxo de um pacote de dados criado e enviado pelo React e a resposta do mesmo pacote retornando depois de passar pelo DJANGO.
 
 <img width="936" height="716" alt="image" src="https://github.com/user-attachments/assets/97339d4a-03b6-490f-89dd-68557a2b1fdb" />
