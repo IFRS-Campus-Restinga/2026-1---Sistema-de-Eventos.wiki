@@ -35,7 +35,7 @@ Após o objeto ser convertido em texto puro no padrão JSON(PayLoad JSON) o Reac
 <img width="909" height="236" alt="image" src="https://github.com/user-attachments/assets/6f31a99a-1231-47bc-95ab-e0f05bfb17a8" />
 
 ## Django-cors-headers
-Faz a verificação se o solicitante da requisição(no nosso caso o servidor React) está na lista de acesso autorizados(White List). <br/>
+Faz a verificação se o solicitante da requisição(no nosso caso a aplicação React) está na lista de acesso autorizados(White List). <br/>
 Em código no arquivo settings.py a lista "CORS_ALLOWED_ORIGINS" guarda as Origens autorizadas.<br/>
 <img width="245" height="103" alt="image" src="https://github.com/user-attachments/assets/3a52f1b8-e1ad-4925-94e8-1120cb09a2a0" />
 
@@ -93,14 +93,16 @@ O servidor React recebe a resposta com os dados formatados no padrão JSON.
 
 ## Leitura do PayLoad JSON
 
-Para a leitura no React usamos do método nativo fetch do javascript ou bibliotecas externas como axios e React Query, recebendo assim o pacote de informações do Django.<br/><br/>
+Para capturar a resposta da rede usamos o método nativo fetch do javascript ou bibliotecas externas como axios e React Query, recebendo assim o pacote de informações do Django, em seguida, para realizar a leitura de fato (desempacotar o JSON), utilizamos o método response.json().<br/><br/>
 <img width="533" height="287" alt="image" src="https://github.com/user-attachments/assets/2d06f115-c087-47ee-b1aa-6c995c543219" />
 
-No código de exemplo abaixo a variável “response” guardando os dados da resposta do Django completando o ciclo REACT -> DJANGO -> REACT:
-<img width="557" height="23" alt="image" src="https://github.com/user-attachments/assets/04b4484f-c3e3-4366-a75b-3f486a9179fa" />
+No código de exemplo abaixo a variável “response” guarda os dados da resposta pura do Django e a variavel "data" recebe os dados "lidos":<br/>
+completando o ciclo REACT -> DJANGO -> REACT:<br/>
+<img width="492" height="39" alt="image" src="https://github.com/user-attachments/assets/a6df571f-6200-4027-9377-6867cac35b90" />
+
 
 ## Pontos de Confusão:
 **EndPoint:** São as URLs em si, exemplo: http://localhost:8000/api/livros/Cria é um EndPoint para criar livros.<br/> 
 **Padrão JSON:** o Arquivo.json é apenas um arquivo que está guardando informações com o padrão JSON, o padrão JSON é a forma de guardar informações, ele pode estar em um arquivo guardado no computador, na memoria RAM em formato de objeto, em um texto puro em rede trafegando, ele é um formato, não uma midia especifica.<br/>
-
+**Aplicação React:** O servidor React criamos apenas envia os dados para o navegador do usuário uma vez, depois disso ele "reage" de acordo com o que está acontecendo no momento, logo quando o Django se comunica com o React, ele está de comunicando com a aplicação no navegador e não no servidor própriamente dito React.
 
