@@ -16,9 +16,23 @@ Evento ocorre e o React recebe uma informação que inicia a toda requisição.
 <br/><br/>
 
 **Código Exemplo:** temos uma requisição sendo iniciada pelo fetch, onde o javascript esperará sua resposta.<br/>
-<img width="503" height="24" alt="image" src="https://github.com/user-attachments/assets/d5897e17-e697-4167-a0a3-a313e95f18dc" /> <br/>
+```js
+const response = await fetch('http://localhost:8000/api/csrf/')
+```
 **Código Exemplo:** Junto da função fetch as especificações do pacote são feitas(ex:o metodo da requisição será Post e usará determinado Token)
-<img width="580" height="202" alt="image" src="https://github.com/user-attachments/assets/7083dd54-7c01-4e69-aecc-d754186cf467" />
+```js
+const cadastrarLivro = async (evento) => {
+  evento.preventDefault()
+  const response = await fetch('http://localhost:8000/api/livros/Cria', {
+    method: 'POST',
+    headers: {
+     'Content-Type': 'application/json',
+     'X-CSRFToken': csrfToken
+    },
+   body: JSON.stringfy({titulo, ano_lancamento: anoLancamento})
+})
+
+```
 
 ## (React) Cria PayLoad JSON
 
@@ -36,16 +50,37 @@ Após o objeto ser convertido em texto puro no padrão JSON(PayLoad JSON) o Reac
 ## Django-cors-headers
 Faz a verificação se o solicitante da requisição(no nosso caso a aplicação React) está na lista de acesso autorizados(White List). <br/>
 Em código no arquivo settings.py a lista "CORS_ALLOWED_ORIGINS" guarda as Origens autorizadas.<br/>
-<img width="245" height="103" alt="image" src="https://github.com/user-attachments/assets/3a52f1b8-e1ad-4925-94e8-1120cb09a2a0" />
+```py
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+```
 
 **Segurança em formulários:**
-No settings.py é colocado <img width="245" height="29" alt="image" src="https://github.com/user-attachments/assets/29019105-c0f2-4f0a-bd4d-3c0d18109da5" /> para que cookies de segurança trafeguem entre os servidores.
+No settings.py é colocado `CORS_ALLOWED_ORIGINS = True` para que cookies de segurança trafeguem entre os servidores.
 
 View para EndPoint onde o Django Distribui o Token para o React:<br/>
-<img width="472" height="47" alt="image" src="https://github.com/user-attachments/assets/d395e26f-c212-42d8-b501-1469b609885a" />
+```py
+def get_csrf_token(request):
+    return JsonResponse({'csrfToken': get_token(request)})
+```
 
 No React o estado "csrfToken" guarda o Token, a função "pegarTokenCrsf" acessa o EndPoint Django e o useEffect carrega uma vez por sessão o Token:<br/>
-<img width="518" height="232" alt="image" src="https://github.com/user-attachments/assets/561e1996-e5e4-47ce-a701-7b8b6f03cce3" />
+```js
+const [csrfToken, setCsrfToken] = useState('')
+// Arrow Funciton: Carrega o csrfToken
+const pegarTokenCsrf = async () => {
+  const response = await fetch('http://localhost:8000/api/csrf/')
+  const data = await response.json()
+  setCsrfToken(data.csrfToken)
+}
+
+// Tudo aqui dentro é carregado apenas 1 vez
+useEffect(() => {
+  pegarTokenCsrf()
+}, [])
+```
 
 
 ## Receber PayLoad JSON
@@ -57,7 +92,24 @@ Django direciona para a rota(também chamada de EndPoint) correta onde a view é
 <img width="333" height="298" alt="image" src="https://github.com/user-attachments/assets/210daadf-a48d-4280-909d-8e475a5dde68" />
 
 Exemplo em código(arquivo urls.py):  <br/>
-<img width="674" height="368" alt="image" src="https://github.com/user-attachments/assets/e42cc8ed-1083-4882-bdd5-35b9aec7f037" />
+```py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    # Rota simples de informações
+    path('teste/', views.teste_comunicacao),
+
+    # Rota de segurança
+    path('csrf/', views.get_csrf_token),
+
+    # Rotas CRUD
+    path('livros/ReadTodos', views.livros_list), # Leitura Todos Livros
+    path('livros/Cria', views.livro_create), # Criar um Livro
+    path('livros/Delete/<int:pk>', views.livro_delete), # Deleta um livro
+    path('livros/Read/<int:pk>', views.livro_read), # Lê um livro
+]
+```
 
 
 ## View é executada
@@ -65,8 +117,16 @@ Exemplo em código(arquivo urls.py):  <br/>
 É iniciado o processo de desserialização onde o texto simplificado é transformado em um objeto python para ser usado pelo django, além disso validações do serializer e do django(validators) são executadas.
 
 No código temos uma view simples onde um decorator trata a informação antes de executar a view.<br/>
-<img width="460" height="166" alt="image" src="https://github.com/user-attachments/assets/5f630e0a-93d7-4c38-a3df-94028e58b211" />
-<br/><br/>
+```py
+# comportamento do Endpoint: Listar Todos Livros
+@api_view(['GET'])
+def livros_list(request):
+    if request.method == 'GET':
+        livros = Livro.objects.all()
+        serializer = LivroSerializer(livros, many=True)
+        return Response(serializer.data)
+```
+<br/>
 
 Observações:<br/>
 Acessando o Serializer: Importamos o modulo “serializers” do framework “rest_framework” onde acessamos a classe “ModelSerializer”.<br/>
@@ -80,7 +140,10 @@ Com as informações em mãos as pesquisas SQL são feitas pelo Django com códi
 <br/><br/>
 
 código exemplo ORM:<br/>
-<img width="264" height="40" alt="image" src="https://github.com/user-attachments/assets/fe692047-9fc0-45ad-a1f7-2973ec1a02d8" />
+```py
+livro = Livro.objects.get(id=pk)
+livro.delete()
+```
 
 ## (Django) Cria PayLoad JSON:
 
@@ -97,7 +160,10 @@ Para capturar a resposta da rede usamos o método nativo fetch do javascript ou 
 
 No código de exemplo abaixo a variável “response” guarda os dados da resposta pura do Django e a variavel "data" recebe os dados "lidos":<br/>
 completando o ciclo REACT -> DJANGO -> REACT:<br/>
-<img width="492" height="39" alt="image" src="https://github.com/user-attachments/assets/a6df571f-6200-4027-9377-6867cac35b90" />
+```js
+const response = await fetch('http:/localhost:8000/api/csrf/')
+const data = await response.json()
+```
 
 
 ## Pontos de Confusão:
