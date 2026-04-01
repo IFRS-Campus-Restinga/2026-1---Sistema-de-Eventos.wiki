@@ -106,8 +106,9 @@ Instale e rode os comandos abaixo para configurar o `pre-commit`:
 ```bash
 pip install pre-commit
 pre-commit install
-pre-commit run --all-files
 ```
+Caso precise rodar as verificações em todos os arquivos sem fazer um commit, use: pre-commit run --all-files.
+`pre-commit run --all-files`
 
 Como funciona na prática?
 
