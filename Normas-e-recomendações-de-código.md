@@ -177,7 +177,7 @@ Para garantir a consistência da estrutura, consulte sempre a documentação do 
 
 Aqui estão extensões que não são obrigatórias para o desenvolvimento, mas podem ajudar ou melhorar significativamente o desenvolvimento.
 
-**Bootstrap IntelliSense**
+### Bootstrap IntelliSense
 
 O Bootstrap IntelliSense é uma extensão para o VS Code que automatiza a sugestão de classes do framework Bootstrap diretamente no seu código. Ele analisa seus arquivos HTML e links de CDN para oferecer autocompletar inteligente, eliminando a necessidade de memorizar nomes de classes ou consultar a documentação constantemente, o que acelera significativamente o desenvolvimento de interfaces responsivas.
 <br/>
