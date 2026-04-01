@@ -32,7 +32,7 @@ Para definir um valores específicos de tabulações, aspas, terminação e comp
 * Prettier (frontend)  
 * Ruff (backend)
 
-### Tutorial de instalação:
+## Tutorial de instalação:
 
 ### 1. Passo: Abra o VS Code e vá até o ícone de Extensions (Ctrl+Shift+X).   
   <img width="172" height="443" alt="image" src="https://github.com/user-attachments/assets/1e16443b-6ca9-4e54-8815-494496f1701a" />
@@ -53,13 +53,13 @@ Para definir um valores específicos de tabulações, aspas, terminação e comp
 Para garantir que o código seja formatado automaticamente ao salvar, precisamos ajustar as configurações globais ou do workspace.
 
 * Pressione `Ctrl + ,` (vírgula) para abrir as **Settings**.  
-* Pesquise por **"Editor: Default Formatter"** e certifique-se de que um formatador esteja selecionado (pode deixar o Ruff como padrão global).
+* Pesquise por `Editor: Default Formatter` e certifique-se de que um formatador esteja selecionado (pode deixar o Ruff como padrão global).
 <br/>
 
 <img width="1654" height="459" alt="image" src="https://github.com/user-attachments/assets/5e87088c-68c0-46c5-b53f-a0c1032acb21" />
 <br/>
 
-* Pesquise por **"Format on Save"** e marque a caixa de seleção.
+* Pesquise por `Format on Save` e marque a caixa de seleção.
 <br/>
 
 <img width="1654" height="459" alt="image" src="https://github.com/user-attachments/assets/7da72b47-afe7-43e9-b5d6-61830f065db4" />
@@ -118,7 +118,7 @@ Como funciona na prática?
   * Se houver erros: Ele para o commit, mostra onde estão os erros e, em muitos casos (como o Ruff), **já corrige o arquivo para você**.  
 * Se ele corrigiu algo, você só precisa dar um git add . novamente e tentar o commit de novo.
 
-**Personalizando as Regras**
+## Personalizando as Regras
 
 Para todos usarem a mesma configuração, já existe no repositório um arquivo .prettierrc que define as seguintes regras:
 
