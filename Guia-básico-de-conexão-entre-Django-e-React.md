@@ -167,7 +167,8 @@ const data = await response.json()
 
 
 ## Pontos de Confusão:
-**EndPoint:** São as URLs em si, exemplo: http://localhost:8000/api/livros/Cria é um EndPoint para criar livros.<br/> 
+**EndPoint:** Pontos de comunicação entre o cliente (React) e o servidor (Django). 
+No caso do Django, são as URLs da API em si, exemplo: http://localhost:8000/api/livros/Cria é um EndPoint para criar livros, já no React, o endpoint é a própria interface rodando no navegador do usuário/cliente, que envia e recebe esses dados.<br/> 
 **Padrão JSON:** o Arquivo.json é apenas um arquivo que está guardando informações com o padrão JSON, o padrão JSON é a forma de guardar informações, ele pode estar em um arquivo guardado no computador, na memória RAM em formato de objeto, em um texto puro em rede trafegando. Ele é um formato, não uma mídia específica.<br/>
 **Aplicação React:** O servidor React que criamos apenas envia os dados para o navegador do usuário uma vez, depois disso, ele "reage" de acordo com o que está acontecendo no momento. Logo, quando o Django se comunica com o React, ele está se comunicando com a aplicação no navegador e não no servidor propriamente dito React.
 
