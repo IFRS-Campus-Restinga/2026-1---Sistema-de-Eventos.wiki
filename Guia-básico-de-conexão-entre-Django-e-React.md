@@ -114,7 +114,8 @@ urlpatterns = [
 
 ## View é executada
 
-É iniciado o processo de desserialização, onde o texto simplificado é transformado em um objeto Python para ser usado pelo Django. Além disso, validações do serializer e do Django `validators` são executadas.
+É iniciado o processo de desserialização, onde o texto simplificado é transformado em um objeto Python para ser usado pelo Django. Além disso, validações do serializer e do Django `validators` são executadas(devem-se programar no serializer do DRF ou na View para chamar o clean/fullclean, o mais comum é o clean dentro do serializer).
+observação sobre o Forms: No Django puro, sem DRF usamos o Form para chamar o clean/fullclean, mas como estamos usando DRF para receber e enviar os pacotes do React o Form perde sua função, servindo apenas para processos internos do Django(Interface de Aministração usa Forms).
 
 No código temos uma view simples, onde um decorator trata a informação antes de executar a view.<br/>
 ```py
