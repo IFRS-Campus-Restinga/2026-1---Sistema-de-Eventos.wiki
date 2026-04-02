@@ -20,7 +20,7 @@ Este documento estabelece regras para a utilização do repositório. Para estar
   * Deve ser usada a nomenclatura `camelCase` (primeira letra minúscula, não há separação de palavras, devem ser unidas com a primeira letra sempre maiúscula).
 * Da nomenclatura para arquivos na pasta services:  
   * A nomenclatura do arquivo sempre deve terminar com `Service` posteriormente ao restante do nome, exemplo: `livrosService`.  
-  * Deve ser usada a nomenclatura camelCase.  
+  * Deve ser usada a nomenclatura `camelCase`.  
 * Da nomenclatura para arquivos na pasta context:  
   * A nomenclatura do arquivo sempre deve terminar com `Context` posteriormente ao restante do nome, exemplo: `authContext`.  
   * Deve ser usada a nomenclatura `camelCase`.
@@ -67,7 +67,7 @@ Para garantir que o código seja formatado automaticamente ao salvar, precisamos
 
 ### 4. Passo: Configuração Específica por Linguagem
 
-Para que o VS Code saiba qual ferramenta usar em cada arquivo, adicione as seguintes linhas ao seu arquivo settings.json (aperte F1, digite `Open User Settings (JSON)` e tecle Enter):
+Para que o VS Code saiba qual ferramenta usar em cada arquivo, adicione as seguintes linhas ao seu arquivo `settings.json` (aperte F1, digite `Open User Settings (JSON)` e tecle Enter):
 <br/>
 
 <img width="1362" height="424" alt="image" src="https://github.com/user-attachments/assets/d78035f3-0d8d-45fb-935c-d6f6a437c329" />
@@ -99,9 +99,9 @@ Cole este trecho de código:
 
 **Automação de Padrões (obrigatório)**
 
-Para garantir que ninguém suba código fora do padrão, utilizaremos o pre-commit.
+Para garantir que ninguém suba código fora do padrão, utilizaremos o `pre-commit`.
 
-Instale e rode os comandos abaixo para configurar o `pre-commit`:
+Instale e rode os comandos abaixo para configurar o **pre-commit**:
 
 ```bash
 pip install pre-commit
@@ -117,43 +117,43 @@ Como funciona na prática?
 * O **pre-commit** entra em ação:  
   * Se estiver tudo certo: O commit é concluído.  
   * Se houver erros: Ele para o commit, mostra onde estão os erros e, em muitos casos (como o Ruff), **já corrige o arquivo para você**.  
-* Se ele corrigiu algo, você só precisa dar um git add . novamente e tentar o commit de novo.
+* Se ele corrigiu algo, você só precisa dar um `git add .` novamente e tentar o commit de novo.
 
 ## Personalizando as Regras
 
-Para todos usarem a mesma configuração, já existe no repositório um arquivo .prettierrc que define as seguintes regras:
+Para todos usarem a mesma configuração, já existe no repositório um arquivo `.prettierrc` que define as seguintes regras:
 
-**"semi": true**  
+**`"semi": true`**  
  Garante que todas as declarações de código em JavaScript (e outras linguagens) terminem com ponto e vírgula. Se você configurar isso como false, o Prettier não adicionará ponto e vírgula ao final das instruções.
 
-**"singleQuote": true**  
- Faz com que o Prettier use aspas simples (') para strings, em vez de aspas duplas ("). Por exemplo, "hello" se tornaria 'hello'.
+**`"singleQuote": true`**  
+ Faz com que o Prettier use aspas simples (') para strings, em vez de aspas duplas ("). Por exemplo, `"hello"` se tornaria `'hello'`.
 
-**"trailingComma": "all"**  
- Define que o Prettier deve adicionar uma vírgula no final de objetos, arrays e outras estruturas que permitam múltiplos itens. A opção "all" garante que isso seja feito em **todas** as listas, ou seja, até no último item. 
+**`"trailingComma": "all"`**  
+ Define que o Prettier deve adicionar uma vírgula no final de objetos, arrays e outras estruturas que permitam múltiplos itens. A opção `"all"` garante que isso seja feito em **todas** as listas, ou seja, até no último item. 
 
-**"tabWidth": 4**  
+**`"tabWidth": 4`**  
  Define o número de espaços a serem usados para cada nível de indentação (tabulação). Nesse caso, a indentação será de 4 espaços. Se fosse 2, seria usado apenas 2 espaços para cada nível de indentação.
 
-**"printWidth": 80**  
+**`"printWidth": 80`**  
  Define a largura máxima da linha antes que o Prettier quebre a linha automaticamente. Nesse caso, quando uma linha de código ultrapassar 80 caracteres, o Prettier tentará quebrá-la em várias linhas para mantê-la dentro do limite.
 
-**"endOfLine": "auto"**  
- Essa configuração ajusta o tipo de quebra de linha utilizada. O valor "auto" instrui o Prettier a usar o tipo de quebra de linha apropriado para o sistema operacional em que o código está sendo editado. Por exemplo, no Windows, ele usaria \\r\\n, e no Linux ou macOS, ele usaria \\n.
+**`"endOfLine": "auto"`**  
+ Essa configuração ajusta o tipo de quebra de linha utilizada. O valor `"auto"` instrui o Prettier a usar o tipo de quebra de linha apropriado para o sistema operacional em que o código está sendo editado. Por exemplo, no Windows, ele usaria `\r\n`, e no Linux ou macOS, ele usaria `\n`.
 
 O repositório também contém o pyproject.toml com as seguintes configurações:
 
-**\[tool.ruff\]**
+**`[tool.ruff]`**
 
-* Define a seção principal de configuração do Ruff dentro do pyproject.toml.
+* Define a seção principal de configuração do Ruff dentro do `pyproject.toml`.
 
-**line-length \= 88**
+**`line-length = 88`**
 
 * Define o tamanho máximo de linha em 88 caracteres.  
 * Isso segue o padrão popular do Black, que também usa 88 por padrão.  
 * Ajuda a manter o código mais legível e consistente.
 
-**target-version \= "py311"**
+**`target-version = "py311"`**
 
 * Indica que o código é destinado ao Python 3.11.
 
@@ -162,11 +162,11 @@ Isso permite ao Ruff:
 * Aplicar regras compatíveis com essa versão.  
 * Sugerir melhorias usando recursos mais modernos da linguagem.
 
-**\[tool.ruff.format\]**
+**`[tool.ruff.format]`**
 
 * Abre a seção de formatação de código do Ruff.
 
-**quote-style \= "double"**
+**`quote-style = "double"`**
 
 * Usar aspas duplas como padrão.
 
@@ -188,7 +188,7 @@ O Bootstrap IntelliSense é uma extensão para o VS Code que automatiza a sugest
 
 ### Django 
 
-A extensão Django para o VS Code, desenvolvida por Baptiste Darthenay, é a ferramenta padrão para otimizar o desenvolvimento de aplicações Python que utilizam esse framework. Ela foca principalmente na produtividade dentro dos arquivos de template e na navegação do projeto, oferecendo realce de sintaxe especializado, autocompletar para tags e filtros do Django (como {% if %} ou {{ variable }}) e trechos de código (snippets) que agilizam a escrita de estruturas comuns. Além disso, ela facilita a identificação de erros de indentação e formatação específicos da linguagem de template, integrando-se ao editor para que o desenvolvedor não precise digitar manualmente comandos repetitivos da lógica de backend nas views e templates.
+A extensão Django para o VS Code, desenvolvida por Baptiste Darthenay, é a ferramenta padrão para otimizar o desenvolvimento de aplicações Python que utilizam esse framework. Ela foca principalmente na produtividade dentro dos arquivos de template e na navegação do projeto, oferecendo realce de sintaxe especializado, autocompletar para tags e filtros do Django (como `{% if %}` ou `{{ variable }}`) e trechos de código (snippets) que agilizam a escrita de estruturas comuns. Além disso, ela facilita a identificação de erros de indentação e formatação específicos da linguagem de template, integrando-se ao editor para que o desenvolvedor não precise digitar manualmente comandos repetitivos da lógica de backend nas views e templates.
 <br/>
 
 <img width="1362" height="424" alt="image" src="https://github.com/user-attachments/assets/ae1ba258-0917-4f87-8c3a-ec3e0d2ff12d" />
