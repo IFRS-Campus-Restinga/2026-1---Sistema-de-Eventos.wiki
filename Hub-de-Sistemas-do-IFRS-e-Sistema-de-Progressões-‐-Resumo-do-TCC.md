@@ -139,4 +139,4 @@ Durante o Dev 2 do Cássio, com mais 8 pessoas, o sistema fazia o gerenciamento 
 > Gerenciar Alertas/ Mensagens Dinâmicas de Ações do Usuário: ***React-Toastify** (mensagens dinâmicas de ações do usuário).
 
 Para Rodar a aplicação entre no github:
-[HUB Sistemas do IFRS Branch Staging](https://github.com/IFRS-Campus-Restinga/sistemas/tree/staging)
+[HUB de Sistemas do IFRS Branch Staging](https://github.com/IFRS-Campus-Restinga/sistemas/tree/staging)
