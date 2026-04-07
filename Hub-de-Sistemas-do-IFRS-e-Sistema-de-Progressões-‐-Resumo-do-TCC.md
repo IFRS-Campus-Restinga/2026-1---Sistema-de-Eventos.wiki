@@ -1,19 +1,19 @@
-# Hub de Sistemas do IFRS (inicio na Fábrica de Software):
+# HUB de Sistemas do IFRS (inicio na Fábrica de Software):
 O Sistema nasceu da necessidade de informações básicas serem universais a todos os sistemas desenvolvidos no IFRS, para sistemas futuros(como o nosso) ter unicidade de dados, ao invés de cada sistema guardar as próprias informações de usuários acadêmicos e administrativos.
 
-## Responsabilidades do “Hub de Sistemas do IFRS”:
+## Responsabilidades do “HUB de Sistemas do IFRS”:
 
 * Autenticação (via Google e geração dos Tokens JWT/Cookies)
 * Persistência centralizada de dados básicos dos usuários (perfis de alunos, professores, servidores)
 * Distribuição via API de todos esses dados para os sistemas clientes (como o de Progressões e o nosso futuro sistema).
 
 ## Fluxo feliz do Login (criação/gerenciamento dos cookies JWT):  
-O “Sistema de Progressões usa o middleware da “Hub de Sistemas do IFRS” para o autorizar o usuário:  
+O “Sistema de Progressões usa o middleware da “HUB de Sistemas do IFRS” para o autorizar o usuário:  
 
 1. Cliente/Navegador faz a requisição via Axios de login com email+senha ou Google.
 
 
-1. O “Hub de Sistemas do IFRS” responde enviando um pacote para o front-end com um par de cookies(access/refresh) HTTP-only.
+1. O “HUB de Sistemas do IFRS” responde enviando um pacote para o front-end com um par de cookies(access/refresh) HTTP-only.
 
 
 1. O navegador guarda os cookies.
@@ -42,7 +42,7 @@ Verifica se a permissão descrita no token realmente existe na view, middleware 
 
 # Sistema de Progressões
 
-Entender a história do Sistema de Progressões facilita o entendimento do contexto do Hub de Sistemas do IFRS.  
+Entender a história do Sistema de Progressões facilita o entendimento do contexto do HUB de Sistemas do IFRS.  
 **Definições mais comuns (termos):**
 
 No meio acadêmico a forma correta de se referenciar a matéria ou disciplina é o termo “componente matricular”.  
@@ -78,7 +78,7 @@ Em 2025, de Maio até Dezembro - **Fábrica de software(Bolsa)** - Cássio solo,
 Desenvolveu: “Hub de Sistemas do IFRS”.  
 
 * **4º Fase:**  
-Finalizado em Dezembro de 2025 - **TCC do Cássio** - refatorar o código do “Sistema de Progressões” desenvolvido em Dev 2 aplicando boas práticas e componentização das funções do sistema, finalizou os 40% de funções não entregues e fez a integração entre o “Hub de Sistemas do IFRS” com o “Sistema de Progressões”.  
+Finalizado em Dezembro de 2025 - **TCC do Cássio** - refatorar o código do “Sistema de Progressões” desenvolvido em Dev 2 aplicando boas práticas e componentização das funções do sistema, finalizou os 40% de funções não entregues e fez a integração entre o “HUB de Sistemas do IFRS” com o “Sistema de Progressões”.  
 
 ## O que é o Sistema de Progressões?
 
