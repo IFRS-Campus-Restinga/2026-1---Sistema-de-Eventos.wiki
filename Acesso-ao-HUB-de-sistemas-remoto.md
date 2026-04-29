@@ -145,9 +145,11 @@ dchub
 
 ![Iniciando o Hub](https://github.com/user-attachments/assets/cfa074b6-d357-4f32-89b0-64d04f309ba4)
 
-Acesse **http://localhost:8000/** e entre como servidor. Você entrará em uma fila de espera — solicite a alguém do grupo que aceite sua entrada.
+Acesse **http://localhost:8000/** e entre como servidor. Você entrará em uma fila de espera — solicite a alguém do grupo **Discord** ou **WhatsApp** que aceite sua entrada.
 
 Após ser aceito, você poderá rodar seu projeto normalmente. **Utilize as portas 5174 e 8001** para evitar conflitos com o Hub.
+
+<img width="1600" height="799" alt="image" src="https://github.com/user-attachments/assets/df59c9bf-ea57-454a-8d59-f2c2e5c528cf" />
 
 ---
 
