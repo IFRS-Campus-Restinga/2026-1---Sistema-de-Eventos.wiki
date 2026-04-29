@@ -37,4 +37,6 @@ Após instalado, clique em **next**
 
 Por padrão essas opções vem marcadas. Se **não** quiser criar ícones ou atalhos, desmarque as duas primeiras opções.
 
+<img width="490" height="380" alt="image" src="https://github.com/user-attachments/assets/cd1653a3-e5ea-46cc-83ad-32caafc9b2c2" />
+
 Clique em **Finish**.
