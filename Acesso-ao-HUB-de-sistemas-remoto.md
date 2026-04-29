@@ -1,111 +1,163 @@
-# Guia para acesso ao hub de sistemas em uma VM por meio do Google Cloud.
+# Guia de Acesso ao Hub de Sistemas via VM no Google Cloud
 
-## Instalação Windows
-Primeiramente, acesso o [link](https://docs.cloud.google.com/sdk/docs/install-sdk). Aqui vc pode seguir dois caminhos. Clicar em **Download the Google Cloud CLI installer** na página ou executar o comando que eles disponibilizam para realizar a instalação.
+Este guia descreve o processo completo para instalar o Google Cloud CLI, configurar o acesso à VM e iniciar o Hub de Sistemas.
 
-Comando:
+---
+
+## 1. Instalação do Google Cloud CLI (Windows)
+
+Acesse a [documentação oficial](https://docs.cloud.google.com/sdk/docs/install-sdk) e escolha uma das opções abaixo:
+
+- **Opção A:** Clique em *Download the Google Cloud CLI installer* diretamente na página.
+- **Opção B:** Execute o seguinte comando no PowerShell:
+
 ```ps
 (New-Object Net.WebClient).DownloadFile("https://dl.google.com/dl/cloudsdk/channels/rapid/GoogleCloudSDKInstaller.exe", "$env:Temp\GoogleCloudSDKInstaller.exe")
 
 & $env:Temp\GoogleCloudSDKInstaller.exe
 ```
 
-Irá abrir esta janela
+O instalador será aberto:
 
-<img width="501" height="386" alt="image" src="https://github.com/user-attachments/assets/8b50e5fd-3329-46a1-916b-246671a3fdff" />
+![Tela inicial do instalador](https://github.com/user-attachments/assets/8b50e5fd-3329-46a1-916b-246671a3fdff)
 
-Clique em **next**, **I Agree**. 
+Clique em **Next** e depois em **I Agree** para aceitar os termos.
 
-<img width="490" height="388" alt="image" src="https://github.com/user-attachments/assets/b2f30c06-a3a2-4c4e-a24f-bd7228412161" />
+![Aceitação dos termos](https://github.com/user-attachments/assets/b2f30c06-a3a2-4c4e-a24f-bd7228412161)
 
+Escolha se a instalação será para todos os usuários da máquina ou apenas para o seu usuário atual.
 
-Selecione se você quer a instalação global ou apenas para seu usuário.
+![Seleção de escopo da instalação](https://github.com/user-attachments/assets/cd889a7f-95f2-40eb-a230-807e002bfb95)
 
-<img width="497" height="379" alt="image" src="https://github.com/user-attachments/assets/cd889a7f-95f2-40eb-a230-807e002bfb95" />
+Selecione o diretório de instalação desejado.
 
-Selecione o local da instalação
+![Seleção do diretório](https://github.com/user-attachments/assets/7cb189e3-5149-4643-a6d6-cb76d9d0c3ea)
 
-<img width="493" height="382" alt="image" src="https://github.com/user-attachments/assets/7cb189e3-5149-4643-a6d6-cb76d9d0c3ea" />
+Clique em **Install** e aguarde — o processo pode levar alguns minutos.
 
-Clique em **Install**. O processo pode demorar um pouco. 
+![Instalação em andamento](https://github.com/user-attachments/assets/550b6588-e907-4de3-8c2c-876d6091ba55)
 
-<img width="495" height="378" alt="image" src="https://github.com/user-attachments/assets/550b6588-e907-4de3-8c2c-876d6091ba55" />
+Ao concluir, clique em **Next**.
 
-Após instalado, clique em **next**
+![Instalação concluída](https://github.com/user-attachments/assets/f04fa9fe-a5b2-4f56-ab1a-d20ca4d3d285)
 
-<img width="485" height="378" alt="image" src="https://github.com/user-attachments/assets/f04fa9fe-a5b2-4f56-ab1a-d20ca4d3d285" />
+Na tela final, você pode desmarcar as duas primeiras opções caso não queira criar ícones ou atalhos na área de trabalho.
 
-Por padrão essas opções vem marcadas. Se **não** quiser criar ícones ou atalhos, desmarque as duas primeiras opções.
+![Opções finais de instalação](https://github.com/user-attachments/assets/cd1653a3-e5ea-46cc-83ad-32caafc9b2c2)
 
-<img width="490" height="380" alt="image" src="https://github.com/user-attachments/assets/cd1653a3-e5ea-46cc-83ad-32caafc9b2c2" />
+Clique em **Finish** para encerrar o instalador.
 
-Clique em **Finish**.
+---
 
-## Execução inicial
-Agora que o CLI foi instalado, se você marcou a opção de iniciar antes de clicar em finish ele irá abrir automaticamente. Caso não tenha, procure nos seus aplicativos.
+## 2. Configuração Inicial do CLI
 
-Com o CLI aberto ele irá mostrar as seguintes mensagens:
+Após a instalação, o CLI será aberto automaticamente (se a opção correspondente estava marcada) ou pode ser localizado no menu de aplicativos.
 
-<img width="975" height="346" alt="image" src="https://github.com/user-attachments/assets/14b2fd16-ad6b-40a8-865b-dc350e002d3e" />
+Ao iniciar, o CLI exibirá a seguinte mensagem:
 
-Digite Y e de enter. A mensagem diz respeito ao login com sua conta Google. Selecione uma conta e tenha em mente qual foi selecionada. Vai ser necessária.
+![Mensagem inicial do CLI](https://github.com/user-attachments/assets/14b2fd16-ad6b-40a8-865b-dc350e002d3e)
 
-Após ter feito login uma mensagem de criação de projeto aparecerá. Digite n, informando que não quer criar um projeto.
+Digite `Y` e pressione **Enter** para fazer login com sua conta Google. **Anote qual conta foi utilizada** — ela será necessária nas próximas etapas.
 
-<img width="969" height="274" alt="image" src="https://github.com/user-attachments/assets/2d6bef08-2d30-4620-8876-99cb740b4062" />
+Em seguida, o CLI perguntará se deseja criar um projeto. Digite `N` para recusar.
 
-A próxima mensagem será essa indicando que até aqui está tudo certo:
+![Recusar criação de projeto](https://github.com/user-attachments/assets/2d6bef08-2d30-4620-8876-99cb740b4062)
 
-<img width="971" height="301" alt="image" src="https://github.com/user-attachments/assets/99472cb8-0bb5-410a-bf39-9a3d90936777" />
+Se tudo ocorreu corretamente, esta mensagem de confirmação será exibida:
 
-Agora para adicionar a VM rode o seguinte comando e na mensagem de confirmação digit y:
+![Confirmação de sucesso](https://github.com/user-attachments/assets/99472cb8-0bb5-410a-bf39-9a3d90936777)
+
+---
+
+## 3. Adicionando o Projeto da VM
+
+Execute o comando abaixo para associar o projeto correto ao seu CLI:
+
 ```ps
 gcloud config set project project-182f56e1-8cf8-4a6b-afe
 ```
 
-<img width="970" height="134" alt="image" src="https://github.com/user-attachments/assets/56f8fc93-6c76-4186-a4f2-a9578ab47457" />
+Confirme com `Y` quando solicitado.
 
-Confirme se o projeto foi adicionado digitando:
+![Configuração do projeto](https://github.com/user-attachments/assets/56f8fc93-6c76-4186-a4f2-a9578ab47457)
+
+Para verificar se o projeto foi adicionado corretamente, execute:
+
 ```ps
 gcloud config get-value project
 ```
-Deve retornar o id do projeto:
-<img width="961" height="45" alt="image" src="https://github.com/user-attachments/assets/6a19585b-ab85-4b8e-a2ee-f2ea5ff21440" />
 
-Agora com o projeto adicionado é necessário contatar o grupo que você deseja ter acesso. No discord ou whatsapp informe seu email utilizado anteriormente para logar no gcloud para ganhar as permissões.
+O ID do projeto deverá ser retornado conforme abaixo:
 
-Quando informado que você teve acesso, rode o seguinte comando:
+![Verificação do projeto](https://github.com/user-attachments/assets/6a19585b-ab85-4b8e-a2ee-f2ea5ff21440)
+
+---
+
+## 4. Solicitando Acesso à VM
+
+Com o projeto configurado, você precisa solicitar permissão de acesso. Entre em contato com o grupo responsável via **Discord ou WhatsApp**, informando o **e-mail utilizado no login do gcloud**. Aguarde a confirmação de que as permissões foram concedidas antes de prosseguir.
+
+---
+
+## 5. Conectando-se à VM
+
+Após receber a confirmação de acesso, execute o comando abaixo para iniciar a conexão SSH com a VM:
+
 ```ps
 gcloud compute ssh hub --zone=us-central1-a --ssh-flag="-L 5173:localhost:5173" --ssh-flag="-L 8000:localhost:8000"
 ```
 
-Este comando é o responsável por fazer a comunicação. `--ssh-flag="-L 5173:localhost:5173" --ssh-flag="-L 8000:localhost:8000` Mapeiam as portas 5173 e 8000 da VM para seu computador. 
+> As flags `--ssh-flag="-L 5173:localhost:5173"` e `--ssh-flag="-L 8000:localhost:8000"` redirecionam as portas 5173 e 8000 da VM para o seu computador local.
 
-Caso não tenha um chaveiro ssh  aparecerá essa mensagem:
-<img width="959" height="186" alt="image" src="https://github.com/user-attachments/assets/439c71ba-e3d8-442c-ad4e-8bb18e0901ea" />
+**Primeira execução — criação do chaveiro SSH:**
 
-Confirme com y.
+Caso ainda não possua um par de chaves SSH configurado, o CLI solicitará confirmação para criá-lo. Digite `Y` para confirmar.
 
-Caso você não tenha contatado alguém, seu email não terá permissão de acesso e mostrará essa mensagem de erro.
-<img width="966" height="76" alt="image" src="https://github.com/user-attachments/assets/df876924-a194-4a2d-aa05-aa13aa941b01" />
+![Criação de chave SSH](https://github.com/user-attachments/assets/439c71ba-e3d8-442c-ad4e-8bb18e0901ea)
 
-Se tiver conseguido as permissões esse texto será exibido:
+**Sem permissão de acesso:**
 
-<img width="962" height="312" alt="image" src="https://github.com/user-attachments/assets/e9b3b62c-78ac-42c2-b212-4d5df9871f33" />
+Caso as permissões ainda não tenham sido concedidas, o seguinte erro será exibido:
 
-Uma janela do PUTTY será aberta, onde vc já terá acesso a VM.
-<img width="657" height="415" alt="image" src="https://github.com/user-attachments/assets/21c3591f-4857-4ef6-8843-f22a3be7596a" />
+![Erro de permissão](https://github.com/user-attachments/assets/df876924-a194-4a2d-aa05-aa13aa941b01)
 
-Para iniciar o HUB rode o comando `dchub` que é um alias para subir o container do projeto hub.
-<img width="644" height="139" alt="image" src="https://github.com/user-attachments/assets/cfa074b6-d357-4f32-89b0-64d04f309ba4" />
+Nesse caso, entre em contato com o grupo e aguarde a liberação antes de tentar novamente.
 
-Agora acesse http://localhost:8000/ e entre como servidor. Você entrará numa fila de espera; contate alguém do grupo para aceitar você como servidor. 
+**Conexão bem-sucedida:**
 
-Depois de aceito, você poderá rodar seu projeto normalmente. Lembre-se de rodar nas portas 5174 e 8001 para não haver conflitos com o HUB.
+Se o acesso foi concedido corretamente, este texto será exibido no terminal:
 
-OBS: Caso você ja tenha rodado o HUB localmente anterioremente e tenha logado com um usuário de servidor e escolheu a mesma conta, isso fará o hub exibir uma mensagem de usuário já cadastrado. Para resolver faça o seguinte:
-* Delete seu usuario do sistema de eventos no django admin.
-* Faca login novamente para criar o usuario
-* No Django admin encontre seu usuario e coloque-o no grupo de administrador.
-* Salve e faca logout e login novamente.
+![Conexão estabelecida](https://github.com/user-attachments/assets/e9b3b62c-78ac-42c2-b212-4d5df9871f33)
 
+Uma janela do **PuTTY** será aberta, indicando que você já está dentro da VM:
+
+![Janela PuTTY](https://github.com/user-attachments/assets/21c3591f-4857-4ef6-8843-f22a3be7596a)
+
+---
+
+## 6. Iniciando o Hub
+
+Dentro da VM, execute o alias abaixo para subir o container do Hub:
+
+```bash
+dchub
+```
+
+![Iniciando o Hub](https://github.com/user-attachments/assets/cfa074b6-d357-4f32-89b0-64d04f309ba4)
+
+Acesse **http://localhost:8000/** e entre como servidor. Você entrará em uma fila de espera — solicite a alguém do grupo que aceite sua entrada.
+
+Após ser aceito, você poderá rodar seu projeto normalmente. **Utilize as portas 5174 e 8001** para evitar conflitos com o Hub.
+
+---
+
+## Solução de Problemas
+
+**Mensagem de "usuário já cadastrado" ao fazer login :**
+
+Isso ocorre quando você já havia feito login localmente com o mesmo usuário. Para resolver:
+
+1. Acesse o Django Admin e **delete seu usuário** do sistema de eventos.
+2. Faça login novamente para recriar o usuário.
+3. No Django Admin, localize seu usuário e adicione-o ao **grupo de administrador**.
+4. Salve as alterações e faça logout/login novamente.
