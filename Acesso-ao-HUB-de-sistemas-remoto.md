@@ -30,3 +30,11 @@ Selecione o local da instalação
 Clique em **Install**. O processo pode demorar um pouco. 
 
 <img width="495" height="378" alt="image" src="https://github.com/user-attachments/assets/550b6588-e907-4de3-8c2c-876d6091ba55" />
+
+Após instalado, clique em **next**
+
+<img width="485" height="378" alt="image" src="https://github.com/user-attachments/assets/f04fa9fe-a5b2-4f56-ab1a-d20ca4d3d285" />
+
+Por padrão essas opções vem marcadas. Se **não** quiser criar ícones ou atalhos, desmarque as duas primeiras opções.
+
+Clique em **Finish**.
