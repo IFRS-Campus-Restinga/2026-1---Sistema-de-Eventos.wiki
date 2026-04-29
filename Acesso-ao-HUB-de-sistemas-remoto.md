@@ -153,7 +153,7 @@ Após ser aceito, você poderá rodar seu projeto normalmente. **Utilize as port
 
 ## Solução de Problemas
 
-**Mensagem de "usuário já cadastrado" ao fazer login :**
+**Mensagem de "usuário já cadastrado" ao fazer login no Sistema de Eventos:**
 
 Isso ocorre quando você já havia feito login localmente com o mesmo usuário. Para resolver:
 
