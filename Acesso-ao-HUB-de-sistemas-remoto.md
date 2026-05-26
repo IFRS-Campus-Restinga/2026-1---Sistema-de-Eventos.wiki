@@ -104,7 +104,7 @@ Com o projeto configurado, você precisa solicitar permissão de acesso. Entre e
 Após receber a confirmação de acesso, execute o comando abaixo para iniciar a conexão SSH com a VM:
 
 ```ps
-gcloud compute ssh hub --zone=us-central1-a --ssh-flag="-L 5173:localhost:5173" --ssh-flag="-L 8000:localhost:8000"
+gcloud compute ssh hub-sistemas --zone=us-central1-b --ssh-flag="-L 5173:localhost:5173" --ssh-flag="-L 8000:localhost:8000"
 ```
 
 > As flags `--ssh-flag="-L 5173:localhost:5173"` e `--ssh-flag="-L 8000:localhost:8000"` redirecionam as portas 5173 e 8000 da VM para o seu computador local.
