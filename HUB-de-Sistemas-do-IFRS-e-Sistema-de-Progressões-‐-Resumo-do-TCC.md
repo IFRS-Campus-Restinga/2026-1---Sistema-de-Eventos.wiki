@@ -1,3 +1,41 @@
+# Preparação do Repositório
+O projeto utiliza a branch de desenvolvimento para novas implementações.
+Clone o repositório:
+```git
+git clone https://github.com/IFRS-Campus-Restinga/sistemas.git
+```
+# Acesse a branch correta:
+📌 Nota: Certifique-se de estar na branch staging antes de iniciar.
+```py
+git checkout staging
+```
+
+# Configuração de Ambiente (`.env`)
+O sistema depende de variáveis de ambiente para conectar-se ao banco de dados e serviços de autenticação.
+## Credenciais: 
+O Cássio forneceu um arquivo `.env` que está disponível numa postagem no discord. 
+Usando aquele arquivo mude apenas `INITIAL_ADMIN_EMAIL`.
+Colar o arquivo .env aqui na pasta backend.
+## Variáveis Críticas:
+`INITIAL_ADMIN_EMAIL`: Insira o e-mail que você usará para o primeiro acesso administrativo.
+
+# Inicialização via Docker
+Siga a sequência de comandos para preparar o banco de dados e subir os containers.
+## Gerar migrações:
+```
+docker compose run --rm backend python manage.py makemigrations
+``` 
+
+## Aplicar migrações:
+```
+docker compose run --rm backend python manage.py migrate
+``` 
+
+## Subir o sistema:
+``` 
+docker compose up --build
+```
+
 # HUB de Sistemas do IFRS (inicio na Fábrica de Software):
 O Sistema nasceu da necessidade de informações básicas serem universais a todos os sistemas desenvolvidos no IFRS, para sistemas futuros(como o nosso) ter unicidade de dados, ao invés de cada sistema guardar as próprias informações de usuários acadêmicos e administrativos.
 
